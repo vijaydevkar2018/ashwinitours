@@ -1,0 +1,182 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-red: var(--brand-red);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-gold: var(--brand-gold);
+  --color-whatsapp: var(--whatsapp);
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.99 0.005 240);
+  --foreground: oklch(0.18 0.04 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.04 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.04 260);
+  --primary: oklch(0.27 0.13 260);             /* navy */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.01 240);
+  --secondary-foreground: oklch(0.27 0.13 260);
+  --muted: oklch(0.96 0.01 240);
+  --muted-foreground: oklch(0.5 0.02 260);
+  --accent: oklch(0.78 0.17 55);                /* gold */
+  --accent-foreground: oklch(0.2 0.05 260);
+  --destructive: oklch(0.55 0.22 28);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.01 250);
+  --input: oklch(0.92 0.01 250);
+  --ring: oklch(0.55 0.18 250);
+
+  --brand-navy: oklch(0.27 0.13 260);
+  --brand-red: oklch(0.55 0.22 28);
+  --brand-gold: oklch(0.78 0.17 65);
+  --whatsapp: oklch(0.7 0.18 145);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.27 0.13 260 / 0.85), oklch(0.55 0.22 28 / 0.55));
+  --gradient-overlay: linear-gradient(180deg, transparent 40%, oklch(0 0 0 / 0.65));
+  --shadow-elegant: 0 25px 60px -20px oklch(0.27 0.13 260 / 0.35);
+  --shadow-card: 0 10px 30px -10px oklch(0.27 0.13 260 / 0.18);
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --background: oklch(0.15 0.03 260);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.2 0.04 260);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.2 0.04 260);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.78 0.17 65);
+  --primary-foreground: oklch(0.18 0.04 260);
+  --secondary: oklch(0.25 0.04 260);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.25 0.04 260);
+  --muted-foreground: oklch(0.7 0.02 260);
+  --accent: oklch(0.78 0.17 65);
+  --accent-foreground: oklch(0.18 0.04 260);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.78 0.17 65);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+/* Preloader: airplane flies right -> left */
+@keyframes plane-fly {
+  0%   { transform: translate(60vw, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translate(-80vw, -2vh) rotate(-3deg); opacity: 0; }
+}
+@keyframes contrail {
+  0%   { width: 0; opacity: 0; }
+  20%  { opacity: 0.8; }
+  100% { width: 60vw; opacity: 0; }
+}
+@keyframes preloader-out {
+  to { opacity: 0; visibility: hidden; }
+}
+.preloader {
+  position: fixed; inset: 0; z-index: 200;
+  background: linear-gradient(135deg, oklch(0.99 0 0), oklch(0.96 0.01 240));
+  display: flex; align-items: center; justify-content: center;
+  animation: preloader-out 0.6s ease 2.6s forwards;
+}
+.preloader__plane {
+  position: relative;
+  animation: plane-fly 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.preloader__plane svg { filter: drop-shadow(0 8px 18px oklch(0.27 0.13 260 / 0.3)); }
+.preloader__trail {
+  position: absolute; top: 50%; left: 100%;
+  height: 3px; border-radius: 999px;
+  background: linear-gradient(90deg, transparent, oklch(0.78 0.17 65 / 0.8));
+  animation: contrail 2.4s ease-out forwards;
+}
+
+/* Reveal-on-scroll */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Floating shapes */
+@keyframes float-y { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+/* Watermark serif title used on page banners */
+.watermark-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4rem, 14vw, 14rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: oklch(0.27 0.13 260 / 0.12);
+  text-transform: uppercase;
+}
+
+/* Card hover */
+.tour-card { transition: transform 0.5s var(--transition-smooth), box-shadow 0.5s var(--transition-smooth); }
+.tour-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-elegant); }
+.tour-card__img { transition: transform 0.8s var(--transition-smooth); }
+.tour-card:hover .tour-card__img { transform: scale(1.08); }
+
+/* WhatsApp pulse */
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 oklch(0.7 0.18 145 / 0.6); }
+  70% { box-shadow: 0 0 0 22px oklch(0.7 0.18 145 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.7 0.18 145 / 0); }
+}
+.wa-pulse { animation: wa-pulse 2s infinite; }
+
+/* Marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(90deg, var(--brand-navy), var(--brand-red));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
